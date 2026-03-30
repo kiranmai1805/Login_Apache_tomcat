@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* 1. Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* 2. Animated Background (The rolling hills effect) */
+        .background-container {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(160deg, #fdf5b4 0%, #f7c04a 20%, #4a90e2 50%, #2c3e50 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 18s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 3. Tester Credentials Box (Top Left) */
+        .tester-box {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            z-index: 20;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .tester-box h4 {
+            font-size: 13px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tester-table {
+            font-size: 12px;
+            border-collapse: collapse;
+        }
+
+        .tester-table td {
+            padding: 2px 8px;
+            font-family: 'Consolas', monospace;
+        }
+
+        .label-text { opacity: 0.6; font-size: 10px; text-transform: uppercase; font-family: sans-serif; }
+
+        /* 4. The Glass Login Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(20px);            
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 40px 35px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .header i { font-size: 50px; color: white; margin-bottom: 10px; }
+        h2 { color: white; font-weight: 400; margin-bottom: 30px; font-size: 28px; letter-spacing: 0.5px; }
+
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 14px; margin-bottom: 12px;
+            border: none; border-radius: 6px; background: rgba(255, 255, 255, 0.95);
+            font-size: 15px; outline: none; color: #333;
+        }
+
+        .toggle {
+            font-size: 12px; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+            text-align: right; margin-bottom: 20px; transition: 0.2s;
+        }
+        .toggle:hover { color: #fff; text-decoration: underline; }
+
+        button {
+            width: 100%; padding: 14px; border: none; border-radius: 6px;
+            background-color: #e9e581; color: #444; font-size: 16px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+        }
+        button:hover { background-color: #f1efad; transform: translateY(-2px); }
+
+        .remember-container {
+            margin-top: 20px; font-size: 12px; color: white;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .remember-container input { cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+<div class="background-container">
+    
+    <div class="tester-box">
+        <h4><i class="fa-solid fa-key"></i> Test Accounts</h4>
+        <table class="tester-table">
+            <tr><td class="label-text">User</td><td>admin</td><td class="label-text">Pass</td><td>1234</td></tr>
+            <tr><td class="label-text">User</td><td>sns</td><td class="label-text">Pass</td><td>sns123</td></tr>
+            <tr><td class="label-text">User</td><td>practice</td><td class="label-text">Pass</td><td>pass123</td></tr>
+        </table>
+    </div>
+
+    <div class="login-card">
+        <div class="header">
+            <i class="fa-regular fa-circle-user"></i>
+            <h2>Sign in</h2>
+        </div>
+
+        <form action="login" method="post">
+            <input type="text" name="userId" placeholder="Enter User ID" required>
+            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+            <div class="toggle" onclick="togglePassword()">Show Password</div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="remember-container">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember me</label>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        var pwd = document.getElementById("password");
+        var toggleBtn = document.querySelector(".toggle");
+        
+        if (pwd.type === "password") {
+            pwd.type = "text";
+            toggleBtn.innerHTML = "Hide Password";
+        } else {
+            pwd.type = "password";
+            toggleBtn.innerHTML = "Show Password";
+        }
+    }
+</script>
+
+</body>
+</html>
